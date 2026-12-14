@@ -41,7 +41,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.25rem, 6.25vw, 5rem)">
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; min-height: 84px; font-size: 15px">
 <a href="index.html#top" style="display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none">
-<svg class="logo-mark" viewBox="0 0 104 64" width="44" height="27" aria-hidden="true"><path d="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path><circle class="logo-dot" r="6" fill="#FF9B71"><animateMotion dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3;0.5;0.8;1" keyPoints="0.2895;0.2895;0.7105;0.7105;0.2895" keySplines="0 0 1 1;0.45 0 0.55 1;0 0 1 1;0.45 0 0.55 1" path="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55"></animateMotion></circle></svg>
+<svg class="logo-mark" viewBox="0 0 104 64" width="44" height="27" aria-hidden="true" style="overflow: visible"><path d="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path><circle class="logo-dot" r="6" fill="#FF9B71"><animateMotion dur="2s" begin="0s" fill="freeze" calcMode="spline" keyPoints="0.2895;0.7105" keyTimes="0;1" keySplines="0.45 0 0.55 1" path="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55"></animateMotion><animate attributeName="r" from="6" to="9" begin="2s" dur="0.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.2 1"></animate></circle></svg>
 <span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.03em">Morpheus</span>
 </a>
 <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-links" style="width: 44px; height: 44px; padding: 0; background: transparent; border: 0; border-radius: 0; color: #F3F1EC; cursor: pointer">
@@ -129,11 +129,11 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 })();
 </script>
 <script>
-// Hold the logo dot still for visitors who ask for reduced motion.
+// Skip straight to the logo's final state for visitors who ask for reduced motion.
 (function(){
   if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var s=document.querySelector('svg.logo-mark');
-  if(s&&s.pauseAnimations){s.pauseAnimations();s.setCurrentTime(0);}
+  if(s&&s.pauseAnimations){s.setCurrentTime(5);s.pauseAnimations();}
 })();
 </script>
 </body>
