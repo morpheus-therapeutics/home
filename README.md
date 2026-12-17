@@ -1,11 +1,12 @@
 # Morpheus Therapeutics website
 
-A static, single-page site: one `index.html` plus images in `assets/`. No build step.
+A static site: `index.html` (home) and `leadership.html`, plus images in `assets/`. No build step.
 
 ## Structure
 
 ```
-index.html            the page (HTML, inline styles, a few lines of JS for the mobile menu)
+index.html            the home page (HTML, inline styles, a few lines of JS for the mobile menu)
+leadership.html       Management and Scientific Advisory Board (shares the header and footer markup with index.html)
 assets/favicon.svg    browser tab icon
 assets/img/           photos, team portraits and partner logos
 .nojekyll             tells GitHub Pages to serve files as-is
