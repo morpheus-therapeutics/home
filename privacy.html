@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;family=Onest:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+html{scroll-padding-top:96px}
 body{margin:0;background:#F6CFC0}
 h1,h2,h3,h4,p,dl,dt,dd,ul,li{margin:0;padding:0}
 ul{list-style:none}
@@ -41,13 +42,12 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 <div style="width: 100%; font-family: 'Onest', -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.6; color: #0E1A2B; background: #F6CFC0">
 
 <!-- DUSK · hero -->
-<header id="top" style="color: #0E1A2B">
-<div style="background: #0A1220; color: #F3F1EC">
+<div class="site-bar" style="position: sticky; top: 0; z-index: 50; background: #0A1220; color: #F3F1EC">
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.25rem, 6.25vw, 5rem)">
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; min-height: 84px; font-size: 15px">
 <a href="index.html#top" style="display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none">
-<svg class="logo-mark" viewBox="0 0 104 64" width="44" height="27" aria-hidden="true" style="overflow: visible"><path d="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path><circle class="logo-dot" r="6" fill="#FF9B71"><animateMotion dur="2s" begin="0s" fill="freeze" calcMode="spline" keyPoints="0.2895;0.7105" keyTimes="0;1" keySplines="0.45 0 0.55 1" path="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55"></animateMotion><animate attributeName="r" from="6" to="9" begin="2s" dur="0.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.2 1"></animate></circle></svg>
-<span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.03em">Morpheus</span>
+<svg class="logo-mark" viewBox="0 0 104 64" width="54" height="33" aria-hidden="true" style="overflow: visible"><path d="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path><circle class="logo-dot" r="6" fill="#FF9B71"><animateMotion dur="2s" begin="0s" fill="freeze" calcMode="spline" keyPoints="0.2895;0.7105" keyTimes="0;1" keySplines="0.45 0 0.55 1" path="M 7 55 C 17 55 19 9 31 9 C 41 9 42 40 52 40 C 62 40 63 9 73 9 C 85 9 87 55 97 55"></animateMotion><animate attributeName="r" from="6" to="9" begin="2s" dur="0.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.2 1"></animate></circle></svg>
+<span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.03em">Morpheus</span>
 </a>
 <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-links" style="width: 44px; height: 44px; padding: 0; background: transparent; border: 0; border-radius: 0; color: #F3F1EC; cursor: pointer">
 <span class="icon-open"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></span>
@@ -63,6 +63,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 </nav>
 </div>
 </div>
+<header id="top" style="color: #0E1A2B">
 </header>
 
 <main>
