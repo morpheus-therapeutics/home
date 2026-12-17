@@ -36,6 +36,19 @@ nav a:focus-visible,.nav-toggle:focus-visible{outline-color:#F3F1EC}
 input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px solid #0E1A2B;outline-offset:2px}
 </style>
 <style>.nav-toggle span{display:inline-flex} .nav-toggle span[hidden]{display:none}</style>
+<style>
+/* Melatonin chart: draws in when scrolled into view (only when JS adds .anim-ready) */
+.anim-ready .pk-curve{stroke-dasharray:1;stroke-dashoffset:1}
+.anim-ready .pk-peak,.anim-ready .pk-label{opacity:0;transition:opacity .6s ease}
+.anim-ready .pk-chart.is-visible .pk-curve{stroke-dashoffset:0}
+.anim-ready .pk-chart.is-visible .pk-inhaled{transition:stroke-dashoffset 1.4s cubic-bezier(.3,0,.2,1)}
+.anim-ready .pk-chart.is-visible .pk-oral{transition:stroke-dashoffset 3s cubic-bezier(.45,0,.4,1) .2s}
+.anim-ready .pk-chart.is-visible .pk-peak,.anim-ready .pk-chart.is-visible .pk-l1{opacity:1;transition-delay:.5s}
+.anim-ready .pk-chart.is-visible .pk-l2{opacity:1;transition-delay:1.6s}
+/* Pipeline bars grow into place */
+.anim-ready .pipe-fill{transform:scaleX(0);transform-origin:left}
+.anim-ready .is-visible .pipe-fill{transform:scaleX(1);transition:transform 1.2s cubic-bezier(.3,0,.2,1)}
+</style>
 </head>
 <body>
 <div style="width: 100%; font-family: 'Onest', -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.6; color: #0E1A2B; background: #F6CFC0">
@@ -124,7 +137,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
 <div style="background: #FFD166; color: #0E1A2B; padding: 40px clamp(1.25rem, 6.25vw, 5rem) 44px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><p style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: clamp(2.75rem, 5.4vw, 4.25rem); line-height: 0.95; letter-spacing: -0.04em">Fast by design<sup style="font-size: 0.4em">1</sup></p><p style="max-width: 320px">Inhaled melatonin is being developed to reach the bloodstream within minutes, compared with <span style="font-family: 'Onest', sans-serif">~</span>30 minutes for an oral dose.</p></div>
 <div style="background: #F6CFC0; color: #0E1A2B; padding: 40px 36px 44px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><p style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: clamp(2.75rem, 5.4vw, 4.25rem); line-height: 0.95; letter-spacing: -0.04em">Phase I</p><p style="max-width: 320px">Completed at the Woolcock Institute, Sydney. Results expected in early 2027.</p></div>
-<div style="background: #FF9B71; color: #0E1A2B; padding: 40px clamp(1.25rem, 6.25vw, 5rem) 44px 36px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><p style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: clamp(2.75rem, 5.4vw, 4.25rem); line-height: 0.95; letter-spacing: -0.04em">3</p><p style="max-width: 320px">Programmes in development, targeting common sleep disorders.</p></div>
+<div style="background: #FF9B71; color: #0E1A2B; padding: 40px clamp(1.25rem, 6.25vw, 5rem) 44px 36px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><p style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: clamp(2.75rem, 5.4vw, 4.25rem); line-height: 0.95; letter-spacing: -0.04em">Three</p><p style="max-width: 320px">Programmes in development, targeting common sleep disorders.</p></div>
 </div>
 
 <!-- MIDNIGHT · science -->
@@ -133,15 +146,15 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 <h2 id="science-h" style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1; letter-spacing: -0.035em; max-width: 900px">Inhaled, melatonin is designed to reach the bloodstream without passing through the liver first.</h2>
 
 <figure style="margin: 56px 0 0">
-<svg viewBox="0 0 850 400" width="100%" role="img" aria-label="Illustrative schematic of plasma melatonin over time. The inhaled route is designed to peak within minutes; oral melatonin peaks around 30 minutes or later." style="display: block; max-width: 980px; overflow: visible">
+<svg class="pk-chart" viewBox="0 0 850 400" width="100%" role="img" aria-label="Illustrative schematic of plasma melatonin over time. The inhaled route is designed to peak within minutes; oral melatonin peaks around 30 minutes or later." style="display: block; max-width: 980px; overflow: visible">
 <path d="M0 0V360H850" fill="none" stroke="rgba(243,241,236,.2)" stroke-width="1"></path>
-<path d="M0 360C120 360 180 230 300 220C420 212 520 300 850 345" fill="none" stroke="#B3BECD" stroke-width="3"></path>
-<path d="M0 360C20 360 30 60 70 60C110 60 150 230 280 300C358 342 600 358 850 360" fill="none" stroke="#FFD166" stroke-width="4"></path>
-<circle cx="70" cy="60" r="8" fill="#FFD166"></circle>
-<text x="160" y="62" style="font: 600 22px 'Syne', sans-serif; letter-spacing: -0.02em; fill: #F3F1EC">MRP-001, inhaled</text>
-<text x="160" y="88" style="font: 400 15px 'Onest', sans-serif; fill: #B3BECD">Designed to peak in minutes¹</text>
-<text x="330" y="172" style="font: 600 22px 'Syne', sans-serif; letter-spacing: -0.02em; fill: #F3F1EC">Oral melatonin</text>
-<text x="330" y="198" style="font: 400 15px 'Onest', sans-serif; fill: #B3BECD">Peak at ~30 minutes or later</text>
+<path class="pk-curve pk-oral" pathLength="1" d="M0 360C120 360 180 230 300 220C420 212 520 300 850 345" fill="none" stroke="#B3BECD" stroke-width="3"></path>
+<path class="pk-curve pk-inhaled" pathLength="1" d="M0 360C20 360 30 60 70 60C110 60 150 230 280 300C358 342 600 358 850 360" fill="none" stroke="#FFD166" stroke-width="4"></path>
+<circle class="pk-peak" cx="70" cy="60" r="8" fill="#FFD166"></circle>
+<text class="pk-label pk-l1" x="160" y="62" style="font: 600 22px 'Syne', sans-serif; letter-spacing: -0.02em; fill: #F3F1EC">MRP-001, inhaled</text>
+<text class="pk-label pk-l1" x="160" y="88" style="font: 400 15px 'Onest', sans-serif; fill: #B3BECD">Designed to peak in minutes¹</text>
+<text class="pk-label pk-l2" x="330" y="172" style="font: 600 22px 'Syne', sans-serif; letter-spacing: -0.02em; fill: #F3F1EC">Oral melatonin</text>
+<text class="pk-label pk-l2" x="330" y="198" style="font: 400 15px 'Onest', sans-serif; fill: #B3BECD">Peak at ~30 minutes or later</text>
 <text x="14" y="22" style="font: 400 15px 'Onest', sans-serif; fill: #B3BECD">Plasma melatonin</text>
 <text x="850" y="390" text-anchor="end" style="font: 400 15px 'Onest', sans-serif; fill: #B3BECD">Time after dose</text>
 </svg>
@@ -169,22 +182,22 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 
 <div role="table" aria-label="Pipeline" style="margin-top: 52px; border-top: 3px solid #0E1A2B">
 <div role="row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; padding: 14px 0; border-bottom: 1px solid rgba(14,26,43,.25); font-size: 15px; color: #33404F">
-<span role="columnheader">Programme</span><span role="columnheader">Target indication</span><span role="columnheader">Stage</span>
+<span role="columnheader">Programme</span><span role="columnheader">Target indication</span><span role="columnheader"><span style="display: block">Stage</span><span aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; font-size: 12px; line-height: 1.2"><span style="padding-left: 6px; border-left: 1px solid rgba(14,26,43,.45)">Formulation</span><span style="padding-left: 6px; border-left: 1px solid rgba(14,26,43,.45)">Clinic ready</span><span style="padding-left: 6px; border-left: 1px solid rgba(14,26,43,.45)">Phase I</span><span style="padding-left: 6px; border-left: 1px solid rgba(14,26,43,.45)">Phase II</span></span></span>
 </div>
 <div role="row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; padding: 24px 0; border-bottom: 1px solid rgba(14,26,43,.25); align-items: center">
 <span role="cell" style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">MRP-001</span>
 <span role="cell" style="font-size: 16px; line-height: 1.45">Insomnia</span>
-<span role="cell"><span style="display: block; height: 12px; background: rgba(14,26,43,.25)"><span style="display: block; height: 12px; width: 50%; background: #0E1A2B"></span></span><span style="display: block; font-size: 14px; margin-top: 8px">Phase I complete</span></span>
+<span role="cell"><span style="position: relative; display: block; height: 12px; background: rgba(14,26,43,.18)"><span class="pipe-fill" style="display: block; height: 12px; width: 75%; background: #0E1A2B"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 0%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 25%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 50%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 75%; width: 1px; background: rgba(14,26,43,.45)"></span></span><span style="display: block; font-size: 14px; margin-top: 8px">Phase I complete</span></span>
 </div>
 <div role="row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; padding: 24px 0; border-bottom: 1px solid rgba(14,26,43,.25); align-items: center">
 <span role="cell" style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">MRP-002</span>
 <span role="cell" style="font-size: 16px; line-height: 1.45">Jet lag and shift-work sleep disorder</span>
-<span role="cell"><span style="display: block; height: 12px; background: rgba(14,26,43,.25)"><span style="display: block; height: 12px; width: 38%; background: #0E1A2B"></span></span><span style="display: block; font-size: 14px; margin-top: 8px">Clinic ready</span></span>
+<span role="cell"><span style="position: relative; display: block; height: 12px; background: rgba(14,26,43,.18)"><span class="pipe-fill" style="display: block; height: 12px; width: 50%; background: #0E1A2B"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 0%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 25%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 50%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 75%; width: 1px; background: rgba(14,26,43,.45)"></span></span><span style="display: block; font-size: 14px; margin-top: 8px">Clinic ready</span></span>
 </div>
 <div role="row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; padding: 24px 0; border-bottom: 1px solid rgba(14,26,43,.25); align-items: center">
 <span role="cell" style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">MRP-003</span>
 <span role="cell" style="font-size: 16px; line-height: 1.45">Anxiety-related insomnia</span>
-<span role="cell"><span style="display: block; height: 12px; background: rgba(14,26,43,.25)"><span style="display: block; height: 12px; width: 18%; background: #0E1A2B"></span></span><span style="display: block; font-size: 14px; margin-top: 8px">Formulation development</span></span>
+<span role="cell"><span style="position: relative; display: block; height: 12px; background: rgba(14,26,43,.18)"><span class="pipe-fill" style="display: block; height: 12px; width: 15%; background: #0E1A2B"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 0%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 25%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 50%; width: 1px; background: rgba(14,26,43,.45)"></span><span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: 75%; width: 1px; background: rgba(14,26,43,.45)"></span></span><span style="display: block; font-size: 14px; margin-top: 8px">Formulation development</span></span>
 </div>
 </div>
 
@@ -208,9 +221,9 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 <!-- Partners as fact blocks, between the inhaler photo and the team -->
 <section id="partners" aria-labelledby="partners-h" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
 <div style="background: #14253D; color: #F3F1EC; padding: 40px 36px 44px clamp(1.25rem, 6.25vw, 5rem); min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h2 id="partners-h" style="font-family: 'Syne', sans-serif; font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1; letter-spacing: -0.035em">Our partners</h2><p style="color: #B3BECD; max-width: 300px">Our programmes are developed with established partners in aerosol science, GMP manufacturing and clinical research.</p></div>
-<div style="background: #F3F1EC; color: #0E1A2B; border-left: 1px solid rgba(14,26,43,.15); padding: 40px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h3 style="margin: 0"><img src="assets/img/logo-ab-initio.png" alt="Ab Initio Pharma" style="display: block; width: min(100%, 240px); height: auto"></h3><p style="max-width: 280px">GMP manufacturing</p></div>
-<div style="background: #F3F1EC; color: #0E1A2B; border-left: 1px solid rgba(14,26,43,.15); padding: 40px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h3 style="margin: 0"><img src="assets/img/logo-ozuk.png" alt="OzUK Laboratories" style="display: block; width: min(100%, 180px); height: auto"></h3><p style="max-width: 280px">Aerosol and inhaled product development</p></div>
-<div style="background: #F3F1EC; color: #0E1A2B; border-left: 1px solid rgba(14,26,43,.15); padding: 40px clamp(1.25rem, 6.25vw, 5rem) 44px 36px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h3 style="margin: 0"><img src="assets/img/logo-woolcock-navy.png" alt="Woolcock Institute of Medical Research" style="display: block; width: min(100%, 260px); height: auto"></h3><p style="max-width: 280px">Clinical research, and site of our Phase I study</p></div>
+<div style="background: #FF9B71; color: #0E1A2B; padding: 40px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h3 style="margin: 0"><img src="assets/img/logo-ab-initio.png" alt="Ab Initio Pharma" style="display: block; width: min(100%, 240px); height: auto"></h3><p style="max-width: 280px">GMP manufacturing</p></div>
+<div style="background: #F6CFC0; color: #0E1A2B; padding: 40px 36px 44px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h3 style="margin: 0"><img src="assets/img/logo-ozuk.png" alt="OzUK Laboratories" style="display: block; width: min(100%, 180px); height: auto"></h3><p style="max-width: 280px">Aerosol and inhaled product development</p></div>
+<div style="background: #0A1220; color: #F3F1EC; padding: 40px clamp(1.25rem, 6.25vw, 5rem) 44px 36px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><h3 style="margin: 0"><img src="assets/img/logo-woolcock.png" alt="Woolcock Institute of Medical Research" style="display: block; width: min(100%, 260px); height: auto"></h3><p style="color: #B3BECD; max-width: 280px">Clinical research, and site of our Phase I study</p></div>
 </section>
 
 
@@ -244,7 +257,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
 <span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.03em">Morpheus</span>
 </a>
 <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px">
-<a href="#">Privacy policy</a><a href="terms.html">Terms of use</a><a href="#contact">Contact</a><a href="#">LinkedIn</a>
+<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="#contact">Contact</a><a href="#">LinkedIn</a>
 </nav>
 </div>
 <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(243,241,236,.2); display: grid; gap: 12px; font-size: 14px; line-height: 1.5; color: #B3BECD; max-width: 860px">
@@ -276,6 +289,17 @@ input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{out
   if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var s=document.querySelector('svg.logo-mark');
   if(s&&s.pauseAnimations){s.setCurrentTime(5);s.pauseAnimations();}
+})();
+</script>
+<script>
+// Scroll-triggered chart and pipeline animations; skipped for reduced motion.
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.pk-chart, [aria-label="Pipeline"]');
+  document.documentElement.classList.add('anim-ready');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});},{threshold:0.35});
+  els.forEach(function(el){io.observe(el);});
 })();
 </script>
 </body>

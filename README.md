@@ -8,6 +8,7 @@ A static site: `index.html` (home) and `leadership.html`, plus images in `assets
 index.html            the home page (HTML, inline styles, a few lines of JS for the mobile menu)
 leadership.html       Management and Scientific Advisory Board (shares the header and footer markup with index.html)
 terms.html            Terms of use (same header and footer)
+privacy.html          Privacy policy (same header and footer)
 sitemap.xml, robots.txt  for search engines; add new pages to sitemap.xml
 assets/favicon.svg    browser tab icon
 assets/img/           photos, team portraits and partner logos
